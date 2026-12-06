@@ -1,0 +1,33 @@
+# Copyright (c) 2026 Zar
+#
+# This file is part of Zaynr Ecosystem documentation site <https://github.com/Zaynr-Ecosystem/Zaynr-Ecosystem.github.io>.
+#
+# Zaynr Ecosystem documentation site is licensed under the PolyForm Noncommercial License 1.0.0,
+# plus this project's additional terms. Both are included in full in the
+# LICENSE file at the root of this repository.
+
+name: Bug Report
+description: Create a bug report to help improve the project
+title: '[Bug]: '
+labels: [triage]
+body:
+    - type: input
+      id: discord
+      attributes:
+          label: Discord Username (Optional)
+          description: Your Discord tag so you can be identified and credited.
+          placeholder: e.g. example_user
+    - type: input
+      id: page
+      attributes:
+          label: Page
+          description: Address of the page and its language.
+      validations:
+          required: true
+    - type: textarea
+      id: actual
+      attributes:
+          label: What Is Wrong
+          description: What the page says or shows, and what is correct.
+      validations:
+          required: true

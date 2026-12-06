@@ -1,0 +1,227 @@
+/* Copyright (c) 2026 Zar - Zaynr-Ecosystem */
+
+/* One layout for every section. Only the accent changes per product (<html data-zp="...">,
+   set by overrides/main.html) and it drives the header, tabs, links, banner stage and cards.
+   System fonts only, no external requests. Brand colours reach WCAG AA (4.5:1) under white
+   header text; the dark-mode inks reach it on the dark page background. */
+
+:root {
+  /* brand = header fill in both schemes and link colour in light mode; dark = link colour in dark mode */
+  --zp-ecosystem: #3a4a5c; --zp-ecosystem-dark: #c3cedc;
+  --zp-nexus: #25598f;     --zp-nexus-dark: #9cc7f5;
+  --zp-guard: #7a5600;     --zp-guard-dark: #f3d35c;
+  --zp-bpr: #2d6648;       --zp-bpr-dark: #8fd6ad;
+  --md-text-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --md-code-font: ui-monospace, "Cascadia Mono", Consolas, Menlo, "Liberation Mono", monospace;
+}
+
+:root,
+:root[data-zp="ecosystem"] { --zp-brand: var(--zp-ecosystem); --zp-ink-dark: var(--zp-ecosystem-dark); }
+:root[data-zp="nexus"] { --zp-brand: var(--zp-nexus); --zp-ink-dark: var(--zp-nexus-dark); }
+:root[data-zp="guard"] { --zp-brand: var(--zp-guard); --zp-ink-dark: var(--zp-guard-dark); }
+:root[data-zp="bpr"]   { --zp-brand: var(--zp-bpr);   --zp-ink-dark: var(--zp-bpr-dark); }
+
+/* -- Palette ------------------------------------------------------ */
+
+body[data-md-color-scheme] {
+  --zp-accent: var(--zp-brand);
+  --md-primary-fg-color: var(--zp-brand);
+  --md-primary-fg-color--light: var(--zp-brand);
+  --md-primary-fg-color--dark: color-mix(in srgb, var(--zp-brand) 82%, #000);
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.78);
+}
+body[data-md-color-scheme="slate"] {
+  --zp-accent: var(--zp-ink-dark);
+  --md-hue: 218;
+  --md-default-bg-color: #14181f;
+  --md-code-bg-color: #1d232e;
+  --md-footer-bg-color: #0f1218;
+  --md-footer-bg-color--dark: #0b0e13;
+}
+body[data-md-color-scheme] {
+  --zp-soft: color-mix(in srgb, var(--zp-brand) 9%, var(--md-default-bg-color));
+  --zp-line: color-mix(in srgb, var(--zp-brand) 30%, var(--md-default-bg-color));
+  --md-typeset-a-color: var(--zp-accent);
+  --md-accent-fg-color: var(--zp-accent);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--zp-brand) 14%, transparent);
+}
+body[data-md-color-scheme="slate"] {
+  --zp-soft: color-mix(in srgb, var(--zp-brand) 20%, var(--md-default-bg-color));
+  --zp-line: color-mix(in srgb, var(--zp-accent) 30%, var(--md-default-bg-color));
+}
+
+/* -- Header, tabs and navigation ---------------------------------- */
+
+.md-header__button.md-logo img, .md-nav__button.md-logo img { height: 1.6rem; width: auto; } /* the ecosystem logo is wide */
+.md-tabs__item--active { box-shadow: inset 0 -0.15rem 0 var(--md-primary-bg-color); }
+.md-nav--primary .md-nav__item--section > .md-nav__link { font-weight: 700; }
+
+/* -- Content ------------------------------------------------------ */
+
+.md-typeset h1, .md-typeset h2 { font-weight: 700; letter-spacing: -0.01em; color: var(--md-default-fg-color); }
+.md-typeset h2 { padding-bottom: 0.25em; border-bottom: 2px solid var(--zp-line); }
+.md-typeset table:not([class]) th { background: var(--zp-soft); border-bottom: 2px solid var(--zp-line); }
+.md-typeset .md-button { border-radius: 0.2rem; }
+/* links stay visible where the accent is close to the text colour */
+.md-typeset :is(p, li, td) a:not(.headerlink) { text-decoration: underline; text-underline-offset: 0.15em; }
+.md-typeset .zp-card p a:not(.headerlink) { text-decoration: none; }
+
+/* Title read by screen readers and search; the banner shows it */
+.md-typeset h1.zp-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.md-typeset :is(.admonition, details):is(.note, .info) { border-color: var(--zp-line); }
+.md-typeset :is(.note, .info) > :is(.admonition-title, summary) { background: var(--zp-soft); }
+.md-typeset :is(.note, .info) > :is(.admonition-title, summary)::before { background-color: var(--zp-accent); }
+
+/* -- Banner stage: home and product overview pages ---------------- */
+
+.md-typeset .zp-banner {
+  margin: 0 0 1.4rem;
+  padding: 0.4rem 1rem;
+  background: var(--zp-soft);
+  border-bottom: 0.25rem solid var(--zp-brand);
+  border-radius: 0.2rem;
+}
+.md-typeset .zp-banner p { margin: 0; }
+[data-md-color-scheme="slate"] .md-typeset .zp-banner { background: color-mix(in srgb, var(--zp-brand) 58%, var(--md-default-bg-color)); }
+/* the deepslate letters of the ecosystem banner need a lighter stage */
+:root[data-zp="ecosystem"] [data-md-color-scheme="slate"] .md-typeset .zp-banner { background: #66768c; border-bottom-color: var(--zp-ecosystem-dark); }
+/* the edit button would float over the banner */
+.md-content__inner:has(.zp-banner) > .md-content__button { display: none; }
+.md-typeset .zp-banner img { display: block; margin: 0 auto; width: 100%; max-width: 32rem; height: auto; }
+
+.md-typeset .zp-lead { font-size: 0.95rem; max-width: 40rem; }
+
+/* -- Product cards ------------------------------------------------ */
+
+.md-typeset .zp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem; margin: 1.4rem 0 2rem; }
+
+.md-typeset .zp-card {
+  --zp-card: var(--zp-ecosystem); --zp-card-ink: var(--zp-ecosystem);
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--zp-card) 9%, var(--md-default-bg-color));
+  border: 1px solid color-mix(in srgb, var(--zp-card) 35%, var(--md-default-bg-color));
+  border-top: 0.25rem solid var(--zp-card);
+  border-radius: 0.2rem;
+}
+.md-typeset .zp-card.zp-nexus { --zp-card: var(--zp-nexus); --zp-card-ink: var(--zp-nexus); }
+.md-typeset .zp-card.zp-guard { --zp-card: var(--zp-guard); --zp-card-ink: var(--zp-guard); }
+.md-typeset .zp-card.zp-bpr   { --zp-card: var(--zp-bpr);   --zp-card-ink: var(--zp-bpr); }
+[data-md-color-scheme="slate"] .md-typeset .zp-card { --zp-card-ink: var(--zp-ecosystem-dark); background: color-mix(in srgb, var(--zp-card) 22%, var(--md-default-bg-color)); }
+[data-md-color-scheme="slate"] .md-typeset .zp-card.zp-nexus { --zp-card-ink: var(--zp-nexus-dark); }
+[data-md-color-scheme="slate"] .md-typeset .zp-card.zp-guard { --zp-card-ink: var(--zp-guard-dark); }
+[data-md-color-scheme="slate"] .md-typeset .zp-card.zp-bpr   { --zp-card-ink: var(--zp-bpr-dark); }
+
+.md-typeset .zp-card p { margin: 0 0 0.6rem; font-size: 0.74rem; }
+.md-typeset .zp-card img { display: block; width: 3.6rem; height: 3.6rem; }
+.md-typeset .zp-card h2 { margin: 0 0 0.4rem; padding: 0; border: 0; font-size: 1rem; color: var(--zp-card-ink); }
+.md-typeset .zp-card .headerlink { display: none; }
+.md-typeset .zp-card p:last-child { margin: auto 0 0; }
+.md-typeset .zp-card a { font-weight: 700; color: var(--zp-card-ink); }
+/* the whole card follows its link */
+.md-typeset .zp-card p:last-child a::after { content: ""; position: absolute; inset: 0; }
+.md-typeset .zp-card:hover, .md-typeset .zp-card:focus-within { border-color: var(--zp-card); box-shadow: 0 0 0 1px var(--zp-card); }
+
+/* -- Reading-order list: <div class="zp-steps" markdown> around an ordered list -- */
+
+.md-typeset .zp-steps ol { counter-reset: zp; list-style: none; margin: 1rem 0 1.6rem; padding: 0; }
+.md-typeset .zp-steps ol > li {
+  counter-increment: zp;
+  position: relative;
+  margin: 0 0 0.5rem;
+  padding: 0.55rem 0.8rem 0.55rem 3rem;
+  background: var(--zp-soft);
+  border-radius: 0.2rem;
+}
+.md-typeset .zp-steps ol > li::before {
+  content: counter(zp);
+  position: absolute; left: 0.6rem; top: 0.55rem;
+  width: 1.6rem; height: 1.6rem; line-height: 1.6rem;
+  text-align: center; font-weight: 700;
+  border-radius: 0.2rem;
+  color: #fff; background: var(--zp-brand);
+}
+
+/* -- Releases page ------------------------------------------------ */
+
+.release-card {
+  border: 1px solid var(--zp-line);
+  border-left: 4px solid var(--zp-brand);
+  border-radius: 0.2rem;
+  padding: 0.6rem 1rem;
+  margin: 0.8rem 0;
+  background: var(--md-code-bg-color);
+}
+.release-card .release-head { margin: 0 0 0.4rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; }
+.release-card .release-head a { font-size: 1.05rem; }
+.release-date { color: var(--md-default-fg-color--light); font-size: 0.8rem; }
+.release-badge { font-size: 0.7rem; padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid var(--zp-accent); color: var(--zp-accent); }
+.release-card details summary { cursor: pointer; font-weight: 600; }
+
+/* -- Look B made visible (WIKI-2 / W-01) --------------------------- */
+
+/* Text colour of the new components (full contrast, checked by tools/check_wiki_a11y.py) */
+body[data-md-color-scheme="default"] { --zp-text: #1b1f24; }
+body[data-md-color-scheme="slate"] { --zp-text: #e6e9ee; }
+
+:focus-visible { outline: 0.15rem solid var(--zp-accent); outline-offset: 0.12rem; }
+.md-typeset a:focus-visible, .md-nav__link:focus-visible, .md-tabs__link:focus-visible { border-radius: 0.1rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+/* Module hero strip: product icon, group, state and where to set it */
+.zp-hero {
+  display: flex; gap: 0.9rem; align-items: center;
+  margin: 0 0 1.2rem; padding: 0.8rem 1rem;
+  background: var(--zp-soft);
+  border: 1px solid var(--zp-line); border-left: 0.3rem solid var(--zp-brand);
+  border-radius: 0.2rem;
+}
+.zp-hero__icon { width: 3.2rem; height: 3.2rem; flex: none; }
+.zp-hero__body { min-width: 0; }
+.zp-hero__kicker { margin: 0 0 0.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--zp-text); }
+.md-typeset ul.zp-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.md-typeset ul.zp-chips > li.zp-chip { margin: 0; }
+.zp-chip {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem;
+  padding: 0.15rem 0.6rem; font-size: 0.72rem; line-height: 1.5;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--zp-line); border-radius: 999px;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.zp-chip__k { font-weight: 700; color: var(--zp-text); }
+.md-typeset .zp-chip code { background: transparent; padding: 0; font-size: 0.72rem; }
+.zp-chip--on b::before { content: "\2713\00a0"; }
+.zp-chip--off b::before { content: "\2715\00a0"; }
+
+/* "In 30 seconds" box and recipe cards */
+.md-typeset .zp-quick { margin: 0 0 1.2rem; padding: 0.2rem 1rem; background: var(--zp-soft); border-radius: 0.2rem; border-left: 0.3rem solid var(--zp-accent); }
+
+/* Dialog screenshot frame: <figure class="zp-shot" markdown> ![alt](shots/en/id.png) <figcaption>...</figcaption> */
+.md-typeset figure.zp-shot {
+  display: block; width: fit-content; max-width: 100%; margin: 1.2rem auto;
+  padding: 0.5rem; background: #2b2b2b; border: 0.2rem solid #1a1a1a; border-radius: 0.15rem;
+  box-shadow: 0 0 0 0.12rem var(--zp-brand), 0 0.4rem 1rem rgba(0, 0, 0, 0.25);
+}
+.md-typeset figure.zp-shot img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+.md-typeset figure.zp-shot figcaption { margin: 0.5rem 0 0; font-size: 0.72rem; color: #e6e6e6; text-align: center; }
+
+/* Home hero */
+.md-typeset .zp-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.8rem; margin: 1rem 0 1.6rem; }
+.md-typeset .zp-path { padding: 0.8rem 1rem; background: var(--zp-soft); border: 1px solid var(--zp-line); border-radius: 0.2rem; }
+.md-typeset .zp-path h3 { margin: 0 0 0.3rem; font-size: 0.9rem; }
+.md-typeset .zp-path p { margin: 0 0 0.4rem; font-size: 0.78rem; }
+.md-typeset .zp-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem; margin: 1rem 0 2rem; }
+.md-typeset .zp-group { padding: 0.8rem 1rem; border: 1px solid var(--zp-line); border-top: 0.25rem solid var(--zp-brand); border-radius: 0.2rem; background: var(--zp-soft); }
+.md-typeset .zp-group h3 { margin: 0 0 0.4rem; font-size: 0.9rem; }
+.md-typeset .zp-group ul { margin: 0; padding-left: 1.1rem; font-size: 0.78rem; }
+
+@media (max-width: 44.9375em) {
+  .zp-hero { flex-direction: column; align-items: flex-start; }
+  .md-typeset .zp-banner img { max-width: 100%; }
+}

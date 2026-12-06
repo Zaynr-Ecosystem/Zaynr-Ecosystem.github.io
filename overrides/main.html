@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{#- Product accent for stylesheets/extra.css. The first path segment decides it; the i18n plugin may prefix /es/. -#}
+{% block extrahead %}
+  {% set path = (page.url if page and page.url else '').split('/') %}
+  {% set seg = path[1] if path[0] == 'es' else path[0] %}
+  {% set product = {'nexus':'nexus','guard':'guard','blockprot':'bpr'}.get(seg, 'ecosystem') %}
+  <script>document.documentElement.setAttribute("data-zp","{{ product }}")</script>
+  <link rel="preload" href="{{ 'assets/fonts/monocraft-latin-Bold.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  {{ super() }}
+{% endblock %}
+
+{#- Module pages (front matter written by tools/gen_module_docs.py): hero strip with product, group, state and where to set it. -#}
+{% block content %}
+  {% if page and page.meta and page.meta.zp_module %}
+    {% set m = page.meta %}
+    {% set es = (config.theme.language == 'es') or ((page.url or '').startswith('es/')) %}
+    {% set icon = 'assets/images/' ~ ('nexus' if m.zp_plugin == 'nexus' else 'guard') ~ '/icon.png' %}
+    <section class="zp-hero" aria-label="{{ 'Resumen del módulo' if es else 'Module summary' }}">
+      <img class="zp-hero__icon" src="{{ icon | url }}" alt="">
+      <div class="zp-hero__body">
+        <p class="zp-hero__kicker">{{ "Zelly's Nexus" if m.zp_plugin == 'nexus' else "Zelly's Guard" }} · {{ m.zp_group }}</p>
+        <ul class="zp-chips" aria-label="{{ 'Dónde se configura' if es else 'Where to set it' }}">
+          <li class="zp-chip zp-chip--{{ 'on' if m.zp_enabled == 'true' else 'off' }}"><span class="zp-chip__k">{{ 'Estado por defecto' if es else 'Default state' }}</span> <b>{{ ('Activado' if m.zp_enabled == 'true' else 'Desactivado') if es else ('On' if m.zp_enabled == 'true' else 'Off') }}</b></li>
+          <li class="zp-chip"><span class="zp-chip__k">{{ 'Archivo' if es else 'File' }}</span> <code>{{ m.zp_file }}</code></li>
+          <li class="zp-chip"><span class="zp-chip__k">{{ 'En el juego' if es else 'In game' }}</span> <code>{{ m.zp_where }}</code></li>
+        </ul>
+      </div>
+    </section>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

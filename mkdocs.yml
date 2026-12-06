@@ -1,0 +1,238 @@
+# Copyright (c) 2026 Zar - Zaynr-Ecosystem
+site_name: Zaynr-Ecosystem
+site_url: https://zaynr-ecosystem.github.io/
+site_description: Public documentation for Zelly's Nexus, Zelly's Guard and BlockProt Reloaded.
+repo_url: https://github.com/Zaynr-Ecosystem/Zaynr-Ecosystem.github.io
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/images/ecosystem/logo.png
+  favicon: assets/images/ecosystem/favicon.png
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  font: false
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - navigation.tracking
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+        - locale: es
+          name: Español
+          copyright: Copyright &copy; 2026 Zar - Zaynr-Ecosystem. Contacto vgomez89@outlook.com. <a href="https://zaynr-ecosystem.github.io/es/policy/">Política del proyecto</a>. No es un producto oficial de Minecraft. No está aprobado por Mojang ni por Microsoft ni asociado con ellos.
+          nav_translations:
+            Home: Inicio
+            Project: Proyecto
+            Licences and credits: Licencias y créditos
+            Project policy: Política del proyecto
+            Module overview: Resumen de módulos
+            Releases: Versiones
+            About: Acerca de
+            Overview: Resumen
+            Commands: Comandos
+            Menus & Dialogs: Menús y Diálogos
+            Configuration: Configuración
+            Config Reference: Referencia de Configuración
+            Modules: Módulos
+            First-time configuration: Primera configuración
+            Player Guide: Guía del Jugador
+            Players: Jugadores
+            Administrators: Administradores
+            For players: Para jugadores
+            Screens: Pantallas
+            For administrators: Para administradores
+            Player Data & Privacy: Datos y Privacidad
+            Auth & Bedrock Accounts: Auth y Cuentas Bedrock
+            Integrations: Integraciones
+            Community: Comunidad
+            AntiXray: AntiXray
+            Blacklist: Lista Negra
+            Claims: Parcelas
+            Combat: Combate
+            Database: Base de Datos
+            Debug: Diagnósticos
+            Economy: Economía
+            Graves: Tumbas
+            Logging: Registro
+            PvP: PvP
+            Regions: Regiones
+            Protection Stones: Piedras de Protección
+            Updater: Actualizaciones
+            Worlds: Mundos
+            AntiBot: AntiBot
+            Auth: Auth
+            Ban: Sanciones
+            Chat: Chat
+            Clans: Clanes
+            Homes: Hogares
+            Kits: Kits
+            Inventory: Inventarios
+            ItemEdit: Editor de Ítems
+            Jail: Cárcel
+            Join: Ingresos y Salidas
+            MOTD: MOTD
+            ServerControl: Control del Servidor
+            Tab: Tabulador
+            Toolkit: Herramientas
+            Trades: Intercambios
+            Warps: Warps
+            Accounts & Safety: Cuentas y seguridad
+            Community & Chat: Comunidad y chat
+            Travel & Economy: Viajes y economía
+            Land & Protection: Terreno y protección
+            Combat & PvP: Combate y PvP
+            World & Safety: Mundo y seguridad
+            Objects & Kits: Objetos y kits
+            Admin & Tools: Administración y herramientas
+          admonition_translations:
+            note: Nota
+            info: Información
+            tip: Consejo
+            warning: Aviso
+
+hooks:
+  - hooks/releases.py
+
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/extra-look.css
+extra_javascript:
+  - javascripts/look.js
+
+nav:
+  - Home: index.md
+  - First-time configuration: ftc.md
+  - Zelly's Nexus:
+      - Overview: nexus/index.md
+      - Players:
+          - For players: nexus/players.md
+          - Player Guide: nexus/guide.md
+          - Menus & Dialogs: nexus/menus.md
+          - Commands: nexus/commands.md
+          - Auth & Bedrock Accounts: nexus/auth.md
+      - Administrators:
+          - For administrators: nexus/admins.md
+          - Player Data & Privacy: nexus/privacy.md
+          - Module overview: nexus/modules.md
+          - Configuration: nexus/configuration.md
+          - Config Reference: reference/nexus.md
+      - "Accounts & Safety":
+          - Auth: nexus/modules/auth.md
+          - AntiBot: nexus/modules/antibot.md
+          - Ban: nexus/modules/ban.md
+          - Jail: nexus/modules/jail.md
+      - "Community & Chat":
+          - Chat: nexus/modules/chat.md
+          - Join: nexus/modules/join.md
+          - Clans: nexus/modules/clans.md
+          - Tab: nexus/modules/tab.md
+          - MOTD: nexus/modules/motd.md
+      - "Travel & Economy":
+          - Homes: nexus/modules/homes.md
+          - Warps: nexus/modules/warps.md
+          - Toolkit: nexus/modules/toolkit.md
+          - Economy: nexus/modules/economy.md
+          - Trades: nexus/modules/trades.md
+      - "Objects & Kits":
+          - Kits: nexus/modules/kits.md
+          - ItemEdit: nexus/modules/itemedit.md
+      - "Admin & Tools":
+          - Inventory: nexus/modules/inventory.md
+          - ServerControl: nexus/modules/servercontrol.md
+          - Integrations: nexus/modules/integrations.md
+          - Updater: nexus/modules/updater.md
+          - Debug: nexus/modules/debug.md
+  - Zelly's Guard:
+      - Overview: guard/index.md
+      - Players:
+          - For players: guard/players.md
+          - Commands: guard/commands.md
+          - Screens: guard/screens.md
+      - Administrators:
+          - For administrators: guard/admins.md
+          - Player Data & Privacy: guard/privacy.md
+          - Module overview: guard/modules.md
+          - Configuration: guard/configuration.md
+          - Config Reference: reference/guard.md
+      - "Land & Protection":
+          - Regions: guard/modules/regions.md
+          - Claims: guard/modules/claims.md
+          - Protection Stones: guard/modules/stones.md
+          - Graves: guard/modules/graves.md
+      - "Combat & PvP":
+          - Combat: guard/modules/combat.md
+          - PvP: guard/modules/pvp.md
+      - "World & Safety":
+          - Worlds: guard/modules/worlds.md
+          - AntiXray: guard/modules/antixray.md
+          - Blacklist: guard/modules/blacklist.md
+      - "Admin & Tools":
+          - Logging: guard/modules/logging.md
+          - Integrations: guard/modules/integrations.md
+          - Updater: guard/modules/updater.md
+          - Debug: guard/modules/debug.md
+          - Database: guard/modules/database.md
+  - BlockProt Reloaded:
+      - Overview: blockprot/index.md
+      - Players:
+          - For players: blockprot/players.md
+          - Commands: blockprot/commands.md
+      - Administrators:
+          - For administrators: blockprot/admins.md
+          - Configuration: blockprot/configuration.md
+          - Player Data & Privacy: blockprot/privacy.md
+  - Community:
+      - community/index.md
+      - community/mod.md
+      - community/server-settings.md
+  - Project:
+      - Integrations: integrations.md
+      - Releases: releases.md
+      - Licences and credits: licences.md
+      - Project policy: policy.md
+      - About: about.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - tables
+  - toc:
+      permalink: true
+
+copyright: Copyright &copy; 2026 Zar - Zaynr-Ecosystem. Contact vgomez89@outlook.com. <a href="https://zaynr-ecosystem.github.io/policy/">Project policy</a>. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.

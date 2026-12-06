@@ -1,0 +1,177 @@
+/* Copyright (c) 2026 Zar - Zaynr-Ecosystem */
+/* Site look: deepslate and oak. The page is made of what the banners are made of: matte slate greys, oak
+   planks, and per product the one colour of its banner (Nexus ice blue, Guard gold, BlockProt stone,
+   ecosystem brass). One calm vertical gradient, calm scrolling, flat panels, nothing glows.
+   Type: Monocraft (page title and section titles, a block-letter face in the spirit of the banner lettering)
+   + Atkinson Hyperlegible (everything else), both SIL OFL 1.1, self-hosted in assets/fonts/ (no request to any
+   other host); Cascadia Mono/Consolas and Verdana are the fallback. Loaded after extra.css. */
+@font-face { font-family: "Monocraft"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/monocraft-latin-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Monocraft"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/monocraft-latin-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 700; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-latin-700-italic.woff2") format("woff2"); }
+:root {
+  --w-head: "Monocraft", "Cascadia Mono", Consolas, monospace;
+  --w-sub: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
+  --md-text-font: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
+  --w-oak: #5a3d22; --w-oak-dark: #3c2814; --w-oak-lit: #7a5838; --w-seam: rgba(0, 0, 0, 0.28); --w-cream: #f6ead6;
+  --zp-ecosystem-dark: #e3c08f; /* brass of the ecosystem plank, link ink on dark */
+  --zp-bpr: #4b5560; --zp-bpr-dark: #cfd4db; /* BlockProt banner is stone grey */
+}
+body[data-md-color-scheme="default"] {
+  --w-page: #ebe8e1; --w-page2: #f3f1ec; --w-panel: #f6f4ef; --w-ink: #23262b; --w-ink2: #4a4f57; --w-line: #c9c4b8; --w-code: #e4e0d6;
+  --md-default-bg-color: var(--w-page2); --md-default-fg-color: var(--w-ink); --md-default-fg-color--light: var(--w-ink2);
+  --md-typeset-color: var(--w-ink); --zp-text: var(--w-ink);
+  --md-primary-fg-color: var(--w-oak); --md-primary-fg-color--dark: var(--w-oak-dark); --md-primary-bg-color: var(--w-cream); --md-primary-bg-color--light: #e6d6bb;
+  --zp-soft: var(--w-panel); --zp-line: var(--w-line); --md-code-bg-color: var(--w-code);
+}
+body[data-md-color-scheme="slate"] {
+  --w-page: #1d1f23; --w-page2: #272a30; --w-panel: #2f3339; --w-ink: #ece8df; --w-ink2: #c3c6cc; --w-line: #484d56; --w-code: #1f2125;
+  --md-default-bg-color: var(--w-page2); --md-default-fg-color: var(--w-ink); --md-default-fg-color--light: var(--w-ink2);
+  --md-typeset-color: var(--w-ink); --zp-text: var(--w-ink);
+  --md-primary-fg-color: var(--w-oak-dark); --md-primary-fg-color--dark: #2b1d0e; --md-primary-bg-color: var(--w-cream);
+  --zp-soft: var(--w-panel); --zp-line: var(--w-line); --md-code-bg-color: var(--w-code); --md-footer-bg-color: #17181b; --md-footer-bg-color--dark: #121316;
+}
+/* calm: scrolling eases and the page fades in once, only for people who have not asked for less motion;
+   with reduced motion the page simply appears in its final state */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @keyframes w-settle { from { opacity: 0; } to { opacity: 1; } }
+  .md-content__inner { animation: w-settle 0.7s ease-out both; }
+}
+html { scroll-padding-top: 5.5rem; }
+/* steady text: the fallback font is scaled to the loaded font's x-height, so swapping fonts does not shift the page */
+body { font-size-adjust: from-font; color-scheme: light; }
+body[data-md-color-scheme="slate"] { color-scheme: dark; }
+/* long running text breaks nicely and never overflows */
+.md-typeset :is(p, li) { text-wrap: pretty; overflow-wrap: break-word; }
+/* the one gradient: the page eases from deepslate to the reading colour. Header, tabs, banner and panels are flat. */
+.md-container { background: linear-gradient(180deg, var(--w-page) 0, var(--w-page2) 28rem); }
+.md-main { background: transparent; }
+/* oak bar: one flat piece of wood, no seams (seams read as a cut header) */
+.md-header { background: var(--md-primary-fg-color); box-shadow: none; border-bottom: 2px solid var(--w-oak-dark); }
+.md-tabs { background: #212328; border-bottom: 1px solid #000; }
+.md-tabs__link { opacity: 1; color: #e9e6df; font-size: 0.8rem; }
+.md-tabs__item--active .md-tabs__link { color: var(--zp-ink-dark); }
+.md-tabs__item--active { box-shadow: inset 0 -0.15rem 0 var(--zp-ink-dark); }
+.md-header__title { font-family: var(--w-head); font-size: 0.85rem; font-weight: 700; }
+.md-nav__title { background: none !important; box-shadow: none !important; }
+.md-typeset { font-size: 0.8rem; line-height: 1.75; }
+/* headings: plain weight and size carry the hierarchy; no underline flourish under every section.
+   Only the page title gets one plank rule, because it separates the title from the page summary. */
+/* one clear scale: Monocraft only for the page title (h1) and section titles (h2); sub-sections (h3, h4) and all
+   interface text use Atkinson Hyperlegible bold, so the pixel face stays a signpost and never a wall of text */
+.md-typeset h1, .md-typeset h2 { font-family: var(--w-head); font-weight: 700; letter-spacing: 0; color: var(--w-ink); border: 0; }
+.md-typeset h2 { text-wrap: balance; }
+.md-typeset h3, .md-typeset h4 { font-family: var(--w-sub); font-weight: 700; letter-spacing: 0; color: var(--w-ink); border: 0; }
+.md-typeset h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.8em; padding-bottom: 0.45em; border-bottom: 3px solid var(--w-oak-lit); }
+.md-typeset h2 { font-size: 1.15rem; line-height: 1.35; padding: 0; margin: 2.4em 0 0.7em; }
+.md-typeset h3 { font-size: 1rem; margin: 1.6em 0 0.5em; }
+.md-typeset h4 { font-size: 0.85rem; margin: 1.4em 0 0.4em; color: var(--w-ink2); }
+.md-typeset table:not([class]) { border: 0; border-top: 2px solid var(--w-oak-lit); border-bottom: 1px solid var(--w-line); border-radius: 0; background: transparent; font-size: 0.72rem; }
+.md-typeset table:not([class]) th { background: none; color: var(--w-ink); border-bottom: 1px solid var(--w-line); font-family: var(--w-sub); font-size: 0.8rem; }
+.md-typeset table:not([class]) td { border-top: 1px solid var(--w-line); }
+.md-typeset .md-button { border-radius: 0.15rem; background: var(--w-oak); border-color: var(--w-oak-dark); color: var(--w-cream); font-family: var(--w-sub); font-weight: 700; font-size: 0.85rem; }
+/* banner: the art stands on the page itself, no box. The plank rule of the product list below it closes it. */
+.md-typeset .zp-banner { background: none; border: 0; border-radius: 0; padding: 1.4rem 0 0.4rem; margin: 0 0 0.6rem; }
+:root[data-zp] .md-typeset .zp-banner, :root[data-zp] [data-md-color-scheme="slate"] .md-typeset .zp-banner { background: none; }
+.md-typeset .zp-banner img { max-width: 34rem; margin: 0 auto; }
+/* the banner letters are deepslate with a black outline: on the dark page a thin light edge keeps them readable, without any glow */
+[data-md-color-scheme="slate"] .md-typeset .zp-banner img { filter: drop-shadow(0 0 1px rgba(236, 232, 223, 0.55)) drop-shadow(0 0 1px rgba(236, 232, 223, 0.55)); }
+.md-typeset .zp-lead { font-size: 1rem; max-width: 34rem; }
+
+/* home: the three products as large plain rows (icon, name, one line, link); paths and groups as open columns under one
+   hairline with small capital labels, the way a calm index is laid out. Few boxes: only the callouts keep a panel. */
+.md-typeset .zp-cards { display: block; margin: 1.2rem 0 2.4rem; border-top: 1px solid var(--w-line); }
+.md-typeset .zp-card { position: relative; display: grid; grid-template-columns: 3.6rem 1fr; column-gap: 1.2rem; align-items: start; padding: 1.6rem 0; background: none; border: 0; border-bottom: 1px solid var(--w-line); border-radius: 0; box-shadow: none; }
+.md-typeset .zp-card > p:first-child { grid-row: 1 / 4; grid-column: 1; margin: 0; }
+.md-typeset .zp-card > :not(:first-child) { grid-column: 2; }
+.md-typeset .zp-card img { display: block; width: 3.6rem; height: 3.6rem; }
+.md-typeset .zp-card h2 { margin: 0 0 0.4rem; font-size: 1.15rem; color: var(--zp-card-ink); background: none; }
+.md-typeset .zp-card p { margin: 0 0 0.4rem; font-size: 0.85rem; max-width: 40rem; }
+.md-typeset .zp-card p:last-child { margin: 0; }
+.md-typeset .zp-card a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; font-family: var(--w-sub); }
+.md-typeset .zp-card:hover, .md-typeset .zp-card:focus-within { border-color: var(--w-line); box-shadow: none; }
+[data-md-color-scheme="slate"] .md-typeset .zp-card, [data-md-color-scheme="slate"] .md-typeset .zp-card:hover { background: none; }
+.md-typeset .zp-paths, .md-typeset .zp-groups { gap: 2rem; }
+.md-typeset .zp-path, .md-typeset .zp-group { padding: 0.9rem 0 0; background: none; border: 0; border-top: 1px solid var(--w-line); border-radius: 0; box-shadow: none; }
+.md-typeset :is(.zp-path, .zp-group) h3 { margin: 0 0 0.6rem; font-family: var(--w-sub); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--w-ink2); }
+.md-typeset .zp-group ul { margin: 0; padding: 0; list-style: none; }
+.md-typeset .zp-group li { margin: 0.2rem 0; padding: 0; }
+
+/* capital letters for the signposts: page and section titles, sidebar section names, contents title. Monocraft is wide, so the
+   size comes down a little and the spacing opens a little. Body text and sub-sections stay in sentence case. */
+.md-typeset h1, .md-typeset h2 { text-transform: uppercase; letter-spacing: 0.04em; }
+.md-typeset h1 { font-size: 1.45rem; }
+.md-typeset h2 { font-size: 0.98rem; }
+.md-typeset .zp-card h2 { font-size: 1rem; }
+.md-nav--primary .md-nav__item--section > .md-nav__link, .md-nav--secondary > .md-nav__title { text-transform: uppercase; letter-spacing: 0.05em; }
+/* the contents title must not sit on top of the first entry */
+.md-nav--secondary > .md-nav__title { position: static; margin: 0 0 0.5rem; padding: 0; line-height: 1.5; background: none; box-shadow: none; }
+
+/* calm reveal (look.js adds .w-js and .w-in; nothing is hidden without them) */
+@media (prefers-reduced-motion: no-preference) {
+  .w-js .w-reveal { opacity: 0; transform: translateY(0.6rem); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+  .w-js .w-reveal.w-in { opacity: 1; transform: none; }
+  .md-header__button.md-logo, .md-header__title { transition: opacity 0.5s ease; }
+  html[data-w-top] .md-header__button.md-logo, html[data-w-top] .md-header__title { opacity: 0; }
+}
+
+/* module page head: a spec sheet (two columns, thin rules), not a strip of pills */
+.zp-hero { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; align-items: start; margin: 0 0 1.4rem; padding: 0.7rem 0; background: none; border: 0; border-top: 2px solid var(--w-oak-lit); border-bottom: 1px solid var(--w-line); border-radius: 0; box-shadow: none; }
+.zp-hero__icon { width: 3rem; height: 3rem; }
+.zp-hero__kicker { margin: 0 0 0.4rem; font-family: var(--w-head); text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 700; }
+.md-typeset ul.zp-chips { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 1rem; }
+.zp-chip { display: contents; }
+.zp-chip__k { font-weight: 400; color: var(--w-ink2); }
+.zp-chip b, .zp-chip code { font-weight: 700; }
+.zp-chip--on b::before, .zp-chip--off b::before { content: none; }
+
+/* callouts: a flat slate panel with a coloured left edge per kind, the kind's icon in front of a bold title,
+   and a faint tint of the same colour under the title; the colours pass AA on both schemes */
+body[data-md-color-scheme="default"] { --w-c-info: #1f5f99; --w-c-tip: #2c6e3a; --w-c-warn: #8a5a00; --w-c-danger: #a3271f; --w-c-note: #5a3d22; --w-c-q: #5b3f8c; }
+body[data-md-color-scheme="slate"] { --w-c-info: #7fb8ec; --w-c-tip: #86cf95; --w-c-warn: #f0c062; --w-c-danger: #f19a92; --w-c-note: #e3c08f; --w-c-q: #c3a9ef; }
+.md-typeset .zp-quick { background: var(--w-panel); border: 0; border-left: 4px solid var(--w-oak-lit); border-radius: 0 6px 6px 0; padding: 0.5rem 1rem; }
+.md-typeset :is(.admonition, details) { --w-c: var(--w-c-note); margin: 1.4em 0; padding: 0 1rem 0.2rem; border: 0; border-left: 4px solid var(--w-c); border-radius: 0 6px 6px 0; box-shadow: 0 1px 0 var(--w-line); background: var(--w-panel); font-size: 0.8rem; }
+.md-typeset :is(.admonition, details):is(.note) { --w-c: var(--w-c-note); border-color: var(--w-c); }
+.md-typeset :is(.admonition, details):is(.info, .abstract, .summary, .tldr, .todo, .seealso) { --w-c: var(--w-c-info); border-color: var(--w-c); }
+.md-typeset :is(.admonition, details):is(.tip, .hint, .important, .success, .check, .done, .example) { --w-c: var(--w-c-tip); border-color: var(--w-c); }
+.md-typeset :is(.admonition, details):is(.warning, .caution, .attention) { --w-c: var(--w-c-warn); border-color: var(--w-c); }
+.md-typeset :is(.admonition, details):is(.danger, .error, .failure, .fail, .missing, .bug) { --w-c: var(--w-c-danger); border-color: var(--w-c); }
+.md-typeset :is(.admonition, details):is(.question, .help, .faq, .quote, .cite) { --w-c: var(--w-c-q); border-color: var(--w-c); }
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary) { margin: 0 -1rem 0.6rem; padding: 0.55rem 1rem 0.55rem 2.6rem; border: 0; background: color-mix(in srgb, var(--w-c) 10%, transparent); color: var(--w-c); font-family: var(--w-sub); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.01em; }
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::before { display: block; left: 0.9rem; top: 50%; width: 1.1rem; height: 1.1rem; transform: translateY(-50%); background-color: var(--w-c); }
+.md-typeset details > summary::after { color: var(--w-c); }
+.md-typeset :is(.admonition, details) > :last-child { margin-bottom: 0.6rem; }
+/* steps: a real sequence, so each keeps its number, drawn as an oak numeral in the margin */
+.md-typeset .zp-steps ol { list-style: decimal; padding-left: 1.6rem; }
+.md-typeset .zp-steps ol > li { padding: 0 0 0 0.2rem; margin: 0 0 0.5rem; background: none; }
+.md-typeset .zp-steps ol > li::marker { font-family: var(--w-head); font-weight: 700; color: var(--md-primary-fg-color); }
+[data-md-color-scheme="slate"] .md-typeset .zp-steps ol > li::marker { color: var(--zp-ecosystem-dark); }
+.md-typeset .zp-steps ol > li::before { content: none; }
+/* screenshots of dialogs keep their dark frame; it is the product's own look */
+.md-typeset figure.zp-shot { border-radius: 0; box-shadow: none; border-color: var(--w-oak-dark); }
+
+/* home: a dark stage across the whole width under the tab bar, the logo large and centred, one calm statement in big plain type
+   (a title screen, not a hero with buttons). Product pages keep the banner flat on the page. */
+.md-container { overflow-x: clip; }
+:root[data-zp="ecosystem"] .md-typeset .zp-banner:has(.zp-lead) { margin: -2.5rem calc(50% - 50vw) 1.6rem; padding: 3.2rem calc(50vw - 50%) 3.4rem; background: #202225; text-align: center; border: 0; }
+:root[data-zp="ecosystem"] [data-md-color-scheme="slate"] .md-typeset .zp-banner:has(.zp-lead) { background: #1a1c1f; }
+.md-typeset .zp-banner:has(.zp-lead) img { max-width: 40rem; }
+.md-typeset .zp-banner .zp-lead { max-width: 30rem; margin: 2.4rem auto 0; font-family: var(--w-head); font-size: 1.25rem; line-height: 1.7; font-weight: 400; color: #ece8df; text-align: center; text-wrap: balance; }
+[data-md-color-scheme="default"] .md-typeset .zp-banner img { filter: none; }
+:root[data-zp="ecosystem"] .md-typeset .zp-banner:has(.zp-lead) img { filter: drop-shadow(0 0 1px rgba(236, 232, 223, 0.55)) drop-shadow(0 0 1px rgba(236, 232, 223, 0.55)); }
+@media (max-width: 44.9375em) { .md-typeset .zp-banner .zp-lead { font-size: 1rem; } :root[data-zp="ecosystem"] .md-typeset .zp-banner:has(.zp-lead) { padding-top: 2rem; padding-bottom: 2.2rem; } }
+
+/* the block face also marks the signposts of the page: sidebar section names, the contents title and the module kicker.
+   Everything people read in full (menu entries, body, tables, buttons) stays in Atkinson Hyperlegible. */
+.md-nav--primary .md-nav__item--section > .md-nav__link, .md-nav--secondary > .md-nav__title { font-family: var(--w-head); font-weight: 700; font-size: 0.7rem; line-height: 1.5; }
+.md-typeset .zp-card a { font-family: var(--w-sub); }
+
+/* home gallery: real dialog shots in a row, each with its caption */
+.md-typeset .zp-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.2rem; margin: 1rem 0 2.4rem; }
+.md-typeset .zp-gallery figure.zp-shot { margin: 0; }
+.md-typeset .zp-gallery img { width: 100%; height: auto; }
+/* Phones: give table columns room to breathe so comparison tables do not read as one block. */
+@media (max-width: 44.9375em) { .md-typeset table:not([class]) th, .md-typeset table:not([class]) td { padding: 0.7em 1em; line-height: 1.5; } }

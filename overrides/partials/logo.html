@@ -1,0 +1,6 @@
+{#- Header and drawer icon of the product the page belongs to -#}
+  {% set path = (page.url if page and page.url else '').split('/') %}
+  {% set seg = path[1] if path[0] == 'es' else path[0] %}
+  {% set product = {'nexus':'nexus','guard':'guard','blockprot':'bpr'}.get(seg, 'ecosystem') %}
+  {% set file = 'logo.png' if product == 'ecosystem' else 'icon.png' %}
+<img src="{{ ('assets/images/' ~ product ~ '/' ~ file) | url }}" alt="">
